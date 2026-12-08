@@ -21,7 +21,7 @@ const oldProfiles = {
 // GitHub Pages serves the site under /city-action-lab/ until the domain moves over.
 // SITE_URL and BASE_PATH are set in .github/workflows/deploy.yml.
 const base = process.env.BASE_PATH ?? '/';
-const withBase = (path) => `${base.replace(/\/$/, '')}${path}` || '/';
+const withBase = (/** @type {string} */ path) => `${base.replace(/\/$/, '')}${path}` || '/';
 
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://www.cityactionlab.org',
