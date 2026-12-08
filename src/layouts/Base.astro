@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.webp';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteName = 'City Action Lab';
+const {
+  title,
+  description = 'City Action Lab is an urban research and consulting collective helping local governments make meaningful progress.',
+} = Astro.props;
+const pageTitle = title ? `${title} — ${siteName}` : siteName;
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/team', label: 'Team' },
+  { href: '/services', label: 'Services' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const home = url('/');
+const isCurrent = (href: string) => {
+  const target = url(href).replace(/\/$/, '') || '/';
+  return href === '/' ? path === target : path.startsWith(target);
+};
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href={url('/favicon.png')} type="image/png" />
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={home} class="brand" aria-label="City Action Lab home">
+          <Image src={logo} alt="" width={64} height={64} loading="eager" />
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map(({ href, label }) => (
+                <li>
+                  <a href={url(href)} aria-current={isCurrent(href) ? 'page' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© {new Date().getFullYear()} City Action Lab</p>
+        <a href={url('/contact')}>Get in touch</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip:focus {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    height: auto;
+    clip: auto;
+    padding: 0.5rem 1rem;
+    background: var(--colour-surface);
+    z-index: 10;
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--colour-rule);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 0.75rem;
+  }
+
+  .brand img {
+    width: 64px;
+    height: 64px;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    color: var(--colour-text);
+    text-decoration: none;
+    padding-block: 0.25rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--colour-accent);
+  }
+
+  nav a[aria-current='page'] {
+    border-bottom-color: var(--colour-accent);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--colour-rule);
+    background: var(--colour-surface-alt);
+    font-size: 0.9375rem;
+    color: var(--colour-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem;
+  }
+
+  .footer-inner p {
+    margin: 0;
+  }
+</style>

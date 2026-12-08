@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import photo from '../../assets/photos/team-hero.webp';
+import { getTeam, displayName } from '../../lib/team';
+import { url } from '../../lib/url';
+
+const team = await getTeam();
+---
+
+<Base title="Team">
+  <Banner src={photo} />
+
+  <section class="section">
+    <div class="container">
+      <h1>Our Team</h1>
+      <ul class="team">
+        {
+          team.map(({ id, data }) => (
+            <li class="member">
+              {data.photo && (
+                <Image
+                  src={data.photo}
+                  alt=""
+                  width={240}
+                  height={240}
+                  densities={[1, 2]}
+                  class="headshot"
+                />
+              )}
+              <div>
+                <h2>
+                  <a href={url(`/team/${id}`)}>{displayName(data)}</a>
+                </h2>
+                <p>{data.summary}</p>
+                <p class="focus">
+                  <span>Focus areas:</span> {data.focus.join(', ')}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .team {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .member {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--colour-rule);
+  }
+
+  .member:first-child {
+    border-top: 0;
+    padding-top: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .member {
+      grid-template-columns: 10rem 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .headshot {
+    width: 10rem;
+    height: 10rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 a {
+    color: var(--colour-text);
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    color: var(--colour-accent);
+    text-decoration: underline;
+  }
+
+  .member p {
+    max-width: var(--width-text);
+  }
+
+  .focus {
+    color: var(--colour-muted);
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+
+  .focus span {
+    font-weight: 600;
+    color: var(--colour-text);
+  }
+</style>

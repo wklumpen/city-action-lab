@@ -1,0 +1,134 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/400-italic.css';
+@import '@fontsource/poppins/600.css';
+
+:root {
+  --colour-accent: #6314a8; /* sampled from the logo */
+  --colour-accent-dark: #4a0f7e;
+  --colour-text: #111;
+  --colour-muted: #555;
+  --colour-rule: #ddd;
+  --colour-surface: #fff;
+  --colour-surface-alt: #f5f5f5;
+
+  --font-heading: 'Manrope Variable', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+
+  --width-content: 72rem;
+  --width-text: 42rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--colour-surface);
+  color: var(--colour-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+ul {
+  margin: 0 0 1.25em;
+}
+
+a {
+  color: var(--colour-accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--colour-accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--colour-accent);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--width-content);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.prose {
+  max-width: var(--width-text);
+}
+
+.section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.section + .section {
+  border-top: 1px solid var(--colour-rule);
+}
+
+.lead {
+  font-size: 1.1875rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--colour-accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.button:hover {
+  background: var(--colour-accent-dark);
+  color: #fff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

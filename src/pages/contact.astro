@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import photo from '../assets/photos/contact-hero.webp';
+---
+
+<Base title="Contact">
+  <Banner src={photo} />
+
+  <section class="section">
+    <div class="container prose">
+      <h1>Contact Us</h1>
+      <p class="lead">
+        Whether you're shaping a new initiative or overcoming implementation challenges, City Action
+        Lab is ready to help you move bold ideas forward.
+      </p>
+      <p>Contact us to get started.</p>
+      <!-- TODO: add a contact method (email address or form). The old site showed none. -->
+    </div>
+  </section>
+</Base>

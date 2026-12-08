@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import heroPhoto from '../assets/photos/home-hero.webp';
+import aboutPhoto from '../assets/photos/home-about.webp';
+---
+
+<Base>
+  <section class="section">
+    <div class="container hero">
+      <div class="prose">
+        <h1>City Action Lab: For Action-Powered Cities.</h1>
+        <p class="lead">
+          Cities are under growing pressure to show real results and improve quality of life for
+          their residents. At the same time, municipal governments face real challenges:
+          relationships between elected officials and civil servants can be tense, collaboration
+          across departments or with the private sector and other levels of government can fall
+          short, and many cities simply don’t have the time or capacity to take on complex,
+          systems-level change.
+        </p>
+        <p class="lead"><strong>That’s why we started City Action Lab.</strong></p>
+        <p>
+          We’re an urban research and consulting collective. We work across the urban ecosystem to
+          tackle tough problems, bring people together, and turn good ideas into practical
+          solutions. Our goal is to help local governments make meaningful progress—quickly,
+          collaboratively, and with lasting impact.
+        </p>
+      </div>
+      <Image
+        src={heroPhoto}
+        alt=""
+        widths={[480, 960]}
+        sizes="(min-width: 60rem) 28rem, 100vw"
+        loading="eager"
+        class="hero-photo"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <Image src={aboutPhoto} alt="" widths={[640, 1280]} sizes="(min-width: 60rem) 36rem, 100vw" />
+      <div class="prose">
+        <h2>About us</h2>
+        <p>
+          We understand politics as well as policy, macro-level sectoral issues and micro-level city
+          operations. Together we partner across the urban ecosystem to bridge divides and get
+          things done in cities.
+        </p>
+        <a class="button" href={url('/about')}>Learn more</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero,
+  .split {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-photo {
+    width: 100%;
+    max-height: 32rem;
+    object-fit: cover;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: 1fr 28rem;
+      gap: 4rem;
+    }
+
+    .split {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+</style>

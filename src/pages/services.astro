@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import photo from '../assets/photos/services-hero.webp';
+---
+
+<Base title="Services">
+  <Banner src={photo} />
+
+  <section class="section">
+    <div class="container prose">
+      <h1>How we partner</h1>
+      <p class="lead"><strong>We are trusted urban problem solvers.</strong></p>
+      <p>
+        Our expertise includes research, policy, strategy and implementation projects across <strong
+          >mobility, economic development, housing, infrastructure, and sustainability</strong
+        >.
+      </p>
+
+      <h2>We work across the urban ecosystem.</h2>
+      <ul>
+        <li>
+          We work with <strong>municipal leaders</strong> to develop and implement practical strategies
+          and action plans, informed by research studies, global best practices, and the broader political
+          and inter-governmental context.
+        </li>
+        <li>
+          We work with the <strong>private and not-for-profit</strong> sectors to assess and strengthen
+          the viability of their business case for government, help them understand government processes,
+          and develop strategies to partner with government.
+        </li>
+        <li>
+          We work with <strong>politicians</strong> to develop strategic agendas, policies and implementation
+          plans so they can realize their vision more quickly and effectively.
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

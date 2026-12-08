@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getTeam, displayName } from '../../lib/team';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const team = await getTeam();
+  return team.map((member) => ({ params: { id: member.id }, props: { member } }));
+}
+
+const { member } = Astro.props;
+const { data } = member;
+const { Content } = await render(member);
+---
+
+<Base title={data.name} description={data.summary}>
+  <section class="section">
+    <div class="container profile">
+      {
+        data.photo && (
+          <Image
+            src={data.photo}
+            alt=""
+            width={320}
+            height={320}
+            densities={[1, 2]}
+            loading="eager"
+            class="headshot"
+          />
+        )
+      }
+      <div class="prose">
+        <p class="back"><a href={url('/team')}>Our Team</a></p>
+        <h1>{displayName(data)}</h1>
+        <Content />
+        <p class="focus"><span>Focus areas:</span> {data.focus.join(', ')}</p>
+        <p class="links">
+          {data.linkedin && <a href={data.linkedin}>Connect with {data.shortName} on LinkedIn</a>}
+          {data.website && <a href={data.website}>Website</a>}
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .profile {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (min-width: 48rem) {
+    .profile {
+      grid-template-columns: 14rem 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .headshot {
+    width: 14rem;
+    height: 14rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .back {
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .back a::before {
+    content: '← ';
+  }
+
+  .focus {
+    color: var(--colour-muted);
+  }
+
+  .focus span {
+    font-weight: 600;
+    color: var(--colour-text);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+</style>

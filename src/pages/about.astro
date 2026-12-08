@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import photo from '../assets/photos/about-hero.webp';
+
+const reasons = [
+  ['Dedicated.', 'We are dedicated to transforming possibility into progress for the public good.'],
+  ['Experienced.', 'We are a collective of experts with direct experience delivering urban initiatives.'],
+  [
+    'Collaborative.',
+    'We bridge gaps within the sector and between politicians and public servants to help get agendas accomplished.',
+  ],
+  ['Strategic.', 'We navigate the complex intersection of politics, policy, and implementation.'],
+];
+---
+
+<Base title="About">
+  <Banner src={photo} />
+
+  <section class="section">
+    <div class="container prose">
+      <h1>Who we are</h1>
+      <p class="lead">
+        We are an urban research and consulting collective with deep experience in municipal
+        research, policy, strategy, and implementation planning.
+      </p>
+      <ul>
+        <li>
+          Experts in municipal governance &amp; operations, mobility, housing, infrastructure,
+          economic development, and sustainability.
+        </li>
+        <li>Former public servants and political advisors.</li>
+        <li>Experienced consultants with a strong municipal and private sector client base.</li>
+        <li>Systems-level problem solvers.</li>
+        <li>Multi-level government experience.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Why City Action Lab?</h2>
+      <dl class="reasons">
+        {
+          reasons.map(([term, text]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .reasons {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .reasons {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem 4rem;
+    }
+  }
+
+  dt {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--colour-accent);
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+  }
+</style>
